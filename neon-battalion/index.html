@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON BATTALION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    #game-canvas {
+      display: block;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 1000 / 700;
+    }
+    #menu-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #0a0a1a;
+      font-family: 'Press Start 2P', monospace;
+      color: #fff;
+    }
+    #menu-overlay.active { display: flex; }
+    #menu-title {
+      font-size: clamp(20px, 4vw, 40px);
+      color: #00ffff;
+      text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    #menu-subtitle {
+      font-size: clamp(7px, 1.2vw, 12px);
+      color: #aaa;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+    .menu-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(9px, 1.4vw, 14px);
+      color: #fff;
+      background: #1a1a2e;
+      border: 2px solid #00ffff;
+      padding: 14px 32px;
+      margin: 8px;
+      cursor: pointer;
+      width: 280px;
+      text-align: center;
+      transition: box-shadow 0.15s, transform 0.15s;
+      box-shadow: 0 0 8px #00ffff44;
+    }
+    .menu-btn:hover:not(:disabled) {
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff44;
+      transform: scale(1.04);
+    }
+    .menu-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      border-color: #444;
+      box-shadow: none;
+    }
+    .menu-btn .btn-sub {
+      display: block;
+      font-size: 0.6em;
+      color: #aaa;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas" width="1000" height="700"></canvas>
+  <div id="menu-overlay">
+    <div id="menu-title">NEON BATTALION</div>
+    <div id="menu-subtitle">A Neon Synthwave Space Invaders Experience</div>
+    <button class="menu-btn" id="btn-v1" onclick="location.hash='#/v1'">
+      V1 — ENGINE
+      <span class="btn-sub">Core Mechanics</span>
+    </button>
+    <button class="menu-btn" id="btn-v2" disabled onclick="location.hash='#/v2'">
+      V2 — NEON
+      <span class="btn-sub">Neon CRT Visuals</span>
+    </button>
+    <button class="menu-btn" id="btn-v3" disabled onclick="location.hash='#/v3'">
+      V3 — COMPLETE
+      <span class="btn-sub">Full Experience</span>
+    </button>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

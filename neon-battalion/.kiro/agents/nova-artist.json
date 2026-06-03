@@ -1,0 +1,19 @@
+{
+  "name": "nova-artist",
+  "description": "Nova Artist — Visual effects specialist. Implements styled rendering: glow effects, particle systems, screen shake, animated backgrounds, and HUD design.",
+  "prompt": "file://../prompts/nova-artist.md",
+  "tools": ["read", "write", "shell"],
+  "allowedTools": ["read", "write", "shell"],
+  "toolsSettings": {
+    "shell": {
+      "autoAllowReadonly": true
+    },
+    "write": {
+      "allowedPaths": ["src/v2/**", "src/menu.ts", "index.html", ".kiro/notepads/**"]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md"
+  ],
+  "model": "claude-sonnet-4.6"
+}

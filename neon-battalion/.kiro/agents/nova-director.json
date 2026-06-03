@@ -1,0 +1,24 @@
+{
+  "name": "nova-director",
+  "description": "Nova Director — Game development orchestrator. Receives game concepts, plans architecture, delegates to specialist agents, validates output, and integrates the final game.",
+  "prompt": "file://../prompts/nova-director.md",
+  "tools": ["read", "write", "shell", "glob", "grep", "use_subagent"],
+  "allowedTools": ["read", "write", "shell", "glob", "grep", "use_subagent"],
+  "toolsSettings": {
+    "shell": {
+      "autoAllowReadonly": true
+    },
+    "write": {
+      "allowedPaths": [".kiro/notepads/**", ".kiro/plans/**"]
+    },
+    "subagent": {
+      "trustedAgents": ["nova-engine", "nova-artist", "nova-polish", "nova-qa"],
+      "availableAgents": ["nova-engine", "nova-artist", "nova-polish", "nova-qa"]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md"
+  ],
+  "welcomeMessage": "🎯 Nova Director ready. Describe your game concept and I'll orchestrate the build.",
+  "model": "claude-opus-4.8"
+}
