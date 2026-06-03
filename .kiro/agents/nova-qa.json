@@ -1,0 +1,19 @@
+{
+  "name": "nova-qa",
+  "description": "Nova QA — Code review and test specialist. Reviews code quality, generates tests, runs test suites, and validates each version against the game specification.",
+  "prompt": "file://../prompts/nova-qa.md",
+  "tools": ["read", "write", "shell", "glob", "grep"],
+  "allowedTools": ["read", "write", "shell", "glob", "grep"],
+  "toolsSettings": {
+    "shell": {
+      "autoAllowReadonly": true
+    },
+    "write": {
+      "allowedPaths": ["src/**/**.test.ts", "src/**/**.spec.ts", "vitest.config.ts", ".kiro/notepads/**"]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md"
+  ],
+  "model": "claude-sonnet-4.6"
+}

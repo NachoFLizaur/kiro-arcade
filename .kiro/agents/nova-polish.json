@@ -1,0 +1,19 @@
+{
+  "name": "nova-polish",
+  "description": "Nova Polish — Sound and polish specialist. Implements audio via Web Audio API, power-ups, game screens (start/game-over), and final UX touches.",
+  "prompt": "file://../prompts/nova-polish.md",
+  "tools": ["read", "write", "shell"],
+  "allowedTools": ["read", "write", "shell"],
+  "toolsSettings": {
+    "shell": {
+      "autoAllowReadonly": true
+    },
+    "write": {
+      "allowedPaths": ["src/v3/**", "src/menu.ts", "index.html", ".kiro/notepads/**"]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md"
+  ],
+  "model": "claude-sonnet-4.6"
+}

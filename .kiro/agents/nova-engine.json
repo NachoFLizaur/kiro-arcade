@@ -1,0 +1,19 @@
+{
+  "name": "nova-engine",
+  "description": "Nova Engine — Game engine specialist. Implements core mechanics: physics, collision detection, game loop, entity systems, wave management, and scoring.",
+  "prompt": "file://../prompts/nova-engine.md",
+  "tools": ["read", "write", "shell"],
+  "allowedTools": ["read", "write", "shell"],
+  "toolsSettings": {
+    "shell": {
+      "autoAllowReadonly": true
+    },
+    "write": {
+      "allowedPaths": ["src/**", "index.html", "package.json", "vite.config.ts", "tsconfig.json", ".kiro/notepads/**"]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md"
+  ],
+  "model": "claude-sonnet-4.6"
+}
